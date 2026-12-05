@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0B0F17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KB-Snack">
+  <meta name="description" content="为 AI 等待间隙设计的壶铃微训练 PWA">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <title>KB-Snack</title>
+  <style>
+    :root{--bg:#0b0f17;--panel:rgba(21,28,40,.88);--border:#243044;--green:#10b981;--green2:#22c55e;--text:#f4f7fb;--muted:#8b99ae;--danger:#fb7185;--amber:#fbbf24;--r:20px;color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background-color:var(--bg);background-image:linear-gradient(rgba(36,48,68,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(36,48,68,.12) 1px,transparent 1px);background-size:24px 24px;color:var(--text)}button,select,input{font:inherit}button{cursor:pointer}.app{max-width:1280px;margin:auto;padding:20px}.topbar{display:flex;align-items:center;gap:22px;padding:14px 18px;border:1px solid var(--border);background:rgba(13,19,29,.9);border-radius:18px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:850;letter-spacing:-.6px;white-space:nowrap}.brand svg{color:#2df48a}.weights{display:flex;background:#0c121c;border:1px solid var(--border);border-radius:11px;padding:3px}.weight-btn,.small-btn{border:0;background:transparent;color:var(--muted);border-radius:8px;padding:9px 17px;font-weight:750}.weight-btn.active{background:linear-gradient(135deg,#34f58d,var(--green));color:#06120c;box-shadow:0 0 22px rgba(16,185,129,.25)}.top-spacer{flex:1}.status{display:flex;align-items:center;gap:9px;border:1px solid currentColor;border-radius:999px;padding:8px 13px;font-weight:750;font-size:13px;white-space:nowrap}.status.green{color:#31e981;background:rgba(16,185,129,.08)}.status.yellow{color:var(--amber);background:rgba(251,191,36,.08)}.status.red{color:var(--danger);background:rgba(251,113,133,.08)}.timer{display:flex;align-items:center;gap:10px;color:var(--muted);border-left:1px solid var(--border);padding-left:20px}.timer button{background:none;border:0;color:inherit}.timer strong{font-size:23px;color:var(--text);font-variant-numeric:tabular-nums}.layout{display:grid;grid-template-columns:3fr 2fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);box-shadow:0 18px 50px rgba(0,0,0,.2)}.workout{padding:25px;display:flex;flex-direction:column;min-height:690px}.eyebrow{color:var(--muted);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.exercise-head{display:flex;justify-content:space-between;align-items:flex-start;margin:10px 0}.exercise-head h1{font-size:clamp(32px,4vw,52px);line-height:1.05;letter-spacing:-1.8px;margin:0}.en{color:var(--muted);font-size:17px;margin-top:7px}.dose{display:flex;align-items:baseline;gap:10px;margin:19px 0}.dose strong{font-size:64px;color:#31ec8b;letter-spacing:-3px}.dose span{font-size:25px}.stepper{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-left:6px}.stepper button{border:0;background:#101824;color:var(--text);width:36px;height:36px;font-size:20px}.stepper output{min-width:56px;text-align:center;line-height:36px;font-weight:800}.visual{flex:1;min-height:230px;border:1px solid var(--border);border-radius:16px;background:radial-gradient(circle at 50% 40%,rgba(16,185,129,.12),transparent 45%),#0d141f;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:20px}.pose{width:100%;height:210px;color:#dfe7ef}.tip{border-left:3px solid var(--green);padding-left:18px;color:#aebaca;line-height:1.75}.tip b{display:block;color:#31ec8b;margin-bottom:6px}.rir-row{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}.rir{border:1px solid var(--border);background:#101824;color:var(--muted);padding:8px 11px;border-radius:9px;font-size:12px}.rir.active{border-color:var(--green);color:#42efa0;background:rgba(16,185,129,.08)}.actions{display:grid;grid-template-columns:auto 1fr;gap:12px;margin-top:14px}.swap{border:1px solid #38506d;background:#132033;color:#e5edf6;border-radius:12px;padding:15px 18px;font-weight:800}.complete{border:0;background:linear-gradient(135deg,#28ef80,var(--green2));color:#04140b;border-radius:12px;padding:17px 22px;font-size:20px;font-weight:900;box-shadow:0 10px 28px rgba(16,185,129,.18)}.telemetry{display:flex;flex-direction:column;gap:18px}.telemetry .panel{padding:23px}.bigstats{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);padding-bottom:20px}.stat+ .stat{border-left:1px solid var(--border);padding-left:24px}.label{color:var(--muted);font-size:13px}.value{font-size:38px;font-weight:900;margin-top:5px}.value small{font-size:17px;color:var(--muted)}.balance h3,.history h3{font-size:16px;margin:20px 0 14px}.barrow{display:grid;grid-template-columns:110px 1fr 38px;align-items:center;gap:11px;margin:13px 0;font-size:13px}.bar{height:8px;background:#263449;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#39ef91);border-radius:inherit}.history{flex:1}.history-title{display:flex;justify-content:space-between;align-items:center}.tool-btn{border:1px solid #38506d;background:#132033;color:#dfe7ef;border-radius:9px;padding:8px 11px;font-size:12px}.log{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}.log li{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;border-top:1px solid rgba(36,48,68,.8);padding:12px 0;font-size:13px}.log time,.log .meta{color:var(--muted)}.delete{border:0;background:none;color:#78869a;font-size:18px}.empty{text-align:center;color:var(--muted);padding:34px 0}.data-tools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.toast{position:fixed;left:50%;bottom:95px;transform:translate(-50%,20px);background:#eafdf4;color:#062a18;padding:11px 16px;border-radius:10px;font-weight:800;opacity:0;pointer-events:none;transition:.2s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}.mobile-stats{display:none}
+    @media(max-width:767px){body{padding-bottom:94px}.app{padding:10px}.topbar{padding:9px 10px;margin-bottom:9px;border:0;background:transparent}.brand{font-size:19px}.brand svg{width:26px}.weights,.timer{display:none}.status{font-size:11px;padding:6px 8px}.status .long{display:none}.layout{display:block}.workout{min-height:auto;padding:16px}.eyebrow{font-size:11px}.exercise-head{margin:7px 0}.exercise-head h1{font-size:31px}.en{font-size:14px}.dose{margin:13px 0}.dose strong{font-size:44px}.dose span{font-size:18px}.visual{display:block;min-height:0;padding:12px}.pose{display:none}.tip{font-size:12px;line-height:1.5}.rir-row{margin-top:10px;gap:5px}.rir-label{display:none}.rir{padding:7px 8px}.actions{display:block;margin-top:10px}.swap{width:100%;padding:11px}.complete{position:fixed;z-index:4;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));height:68px;width:calc(100% - 20px);font-size:19px}.telemetry{margin-top:9px}.telemetry .stats-panel{padding:0;background:transparent;border:0}.bigstats{padding:11px 15px;border:1px solid var(--border);border-radius:14px;background:var(--panel)}.value{font-size:24px}.balance{display:none}.history{padding:16px!important}.history-title h3{margin:0}.log{max-height:none}.mobile-stats{display:block}.desktop-only{display:none}}
+    @media(min-width:768px) and (max-width:950px){.app{padding:12px}.topbar{gap:10px}.status .long{display:none}.timer{padding-left:10px}.layout{grid-template-columns:1.4fr 1fr}.workout{padding:18px}.visual{grid-template-columns:1fr}.pose{display:none}.dose strong{font-size:52px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+    /* v1.0.1: iOS Safari dynamic viewport and Home Indicator safe area */
+    html,body{min-height:100%}
+    body,.app{min-height:100dvh}
+    @media(max-width:767px){
+      body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+      .app{min-height:100dvh}
+      .complete{bottom:0;height:auto;min-height:68px;padding:16px 22px calc(16px + env(safe-area-inset-bottom))}
+    }
+  </style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M12 7 3 16l9 9M20 7l9 9-9 9M18 4l-5 24" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>KB-Snack</div>
+    <div class="weights" aria-label="选择壶铃重量"><button class="weight-btn" data-weight="8">8 kg</button><button class="weight-btn" data-weight="12">12 kg</button><button class="weight-btn" data-weight="16">16 kg</button></div>
+    <div class="top-spacer"></div><div id="gripStatus" class="status green"></div>
+    <div class="timer"><span>久坐计时</span><button id="timerToggle" title="暂停/继续"><strong id="timerText">45:00</strong></button><button id="timerReset" title="重置">↻</button></div>
+  </header>
+  <div class="layout">
+    <section class="panel workout">
+      <div class="eyebrow">// 当前智能推荐</div>
+      <div class="exercise-head"><div><h1 id="exerciseName"></h1><div id="exerciseEn" class="en"></div></div></div>
+      <div class="dose"><strong><span id="weightValue"></span><small> kg</small></strong><span>×</span><strong><span id="repValue"></span><small id="unitValue"></small></strong><div class="stepper"><button id="repMinus" aria-label="减少次数">−</button><output id="repOutput"></output><button id="repPlus" aria-label="增加次数">+</button></div></div>
+      <div class="visual">
+        <svg class="pose" viewBox="0 0 280 210" fill="none" aria-label="壶铃训练姿态示意图"><circle cx="140" cy="35" r="17" stroke="currentColor" stroke-width="4"/><path d="M140 53v52m0-35-38 32m38-32 38 32m-52 65 34-62 34 62M83 170h55m4 0h55" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M116 91c0-20 48-20 48 0v22h-48V91Z" fill="#10b981" stroke="#50f0a0" stroke-width="3"/><path d="M129 74c0-16 22-16 22 0" stroke="#50f0a0" stroke-width="4"/></svg>
+        <div class="tip"><b>安全提示</b><span id="exerciseTip"></span></div>
+      </div>
+      <div class="rir-row"><span class="label rir-label">本组体感</span><button class="rir" data-rir="easy">RIR 4+ 轻松</button><button class="rir active" data-rir="normal">RIR 3+ 刚好</button><button class="rir" data-rir="hard">RIR ≤2 吃力</button></div>
+      <div class="actions"><button id="swap" class="swap">↻ 换一个动作</button><button id="complete" class="complete"></button></div>
+    </section>
+    <aside class="telemetry">
+      <section class="panel stats-panel">
+        <div class="bigstats"><div class="stat"><div class="label">今日累计吨位</div><div class="value"><span id="tonnage">0</span> <small>kg</small></div></div><div class="stat"><div class="label">已完成微循环</div><div class="value"><span id="sets">0</span> <small>组</small></div></div></div>
+        <div class="balance"><h3>肌群平衡（今日）</h3><div id="balanceBars"></div></div>
+      </section>
+      <section class="panel history">
+        <div class="history-title"><h3>最近记录流水</h3><button id="exportMd" class="tool-btn">导出今日 Markdown</button></div><ul id="log" class="log"></ul>
+        <div class="data-tools"><button id="backupJson" class="tool-btn">备份 JSON</button><button id="restoreJson" class="tool-btn">恢复 JSON</button><input id="restoreFile" type="file" accept="application/json" hidden></div>
+      </section>
+    </aside>
+  </div>
+</main><div id="toast" class="toast" role="status"></div><script src="app.js"></script>
+</body></html>
